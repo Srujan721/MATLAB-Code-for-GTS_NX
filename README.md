@@ -13,7 +13,8 @@ The MATLAB live script in this repository reads the Excel exports of the beam-el
 - [Running the script](#running-the-script)
 - [Output](#output)
 - [Limitations](#limitations)
-- [Citation](#citation)
+- [Use in publications](#use-in-publications)
+- [How to cite](#how-to-cite)
 - [Licence](#licence)
 - [Contact](#contact)
 
@@ -113,11 +114,26 @@ For each result workbook, `<name>_Output.xlsx` is written to the same folder, wi
 - `xlsread` and `xlsfinfo` are not recommended for new code by MathWorks; they still run in R2023b.
 - Excel is started once for every workbook. If an error occurs in Section 1, the Excel process of that file may remain open.
 
-## Citation
+## Use in publications
 
-If you use this code, please cite the repository:
+The second paper below gives this repository as its Online Resource 3, the MATLAB code for the damage states of the final lining from the GTS NX time-history results. The first paper describes the same processing of its time-history results with a customized MATLAB code.
+
+1. Chalavadi, S., Singh, Y. and Singh, M. (2026). Seismic Fragility Analysis of Rock Tunnels Using Multi-Stripe Analysis. *Rock Mechanics and Rock Engineering*, 59(10), 11785–11811. https://doi.org/10.1007/s00603-026-05375-5
+2. Chalavadi, S., Singh, Y. and Singh, M. (2026). Effect of Topographic Amplification on Seismic Vulnerability of Mountain Tunnels Using Multi-stripe Analysis. *Rock Mechanics and Rock Engineering*, 59(11), 13519–13544. https://doi.org/10.1007/s00603-026-05416-z
+
+In both papers the damage states are defined by the ratio of bending moment demand to capacity, *M*<sub>d</sub>/*M*<sub>c</sub>, with the limits of Argyroudis and Pitilakis (2012) that the script uses. The fragility curves themselves are fitted outside this script.
+
+## How to cite
+
+Please cite the paper whose method you use, and the repository:
 
 > Chalavadi, S. (2025). *MATLAB Code for GTS NX: post-processing of tunnel lining forces for demand-to-capacity ratios and damage states*. https://github.com/Srujan721/MATLAB-Code-for-GTS_NX
+
+The same data are in [CITATION.cff](CITATION.cff).
+
+## Reference
+
+Argyroudis, S.A. and Pitilakis, K.D. (2012). Seismic fragility curves of shallow tunnels in alluvial deposits. *Soil Dynamics and Earthquake Engineering*, 35, 1–12.
 
 ## Licence
 

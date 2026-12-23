@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper whose method you use, and the repository.
+type: software
+title: "MATLAB Code for GTS NX: post-processing of tunnel lining forces for demand-to-capacity ratios and damage states"
+date-released: 2025-09-20
+authors:
+  - family-names: Chalavadi
+    given-names: Srujan
+    orcid: "https://orcid.org/0000-0002-6985-5651"
+    affiliation: Indian Institute of Technology Roorkee
+repository-code: https://github.com/Srujan721/MATLAB-Code-for-GTS_NX
+license: MIT
+keywords:
+  - tunnel lining
+  - MIDAS GTS NX
+  - demand-to-capacity ratio
+  - damage states
+  - seismic fragility
+references:
+  - type: article
+    title: "Seismic Fragility Analysis of Rock Tunnels Using Multi-Stripe Analysis"
+    authors:
+      - family-names: Chalavadi
+        given-names: Srujan
+      - family-names: Singh
+        given-names: Yogendra
+      - family-names: Singh
+        given-names: Mahendra
+    journal: Rock Mechanics and Rock Engineering
+    year: 2026
+    volume: 59
+    issue: 10
+    start: 11785
+    end: 11811
+    doi: 10.1007/s00603-026-05375-5
+  - type: article
+    title: "Effect of Topographic Amplification on Seismic Vulnerability of Mountain Tunnels Using Multi-stripe Analysis"
+    authors:
+      - family-names: Chalavadi
+        given-names: Srujan
+      - family-names: Singh
+        given-names: Yogendra
+      - family-names: Singh
+        given-names: Mahendra
+    journal: Rock Mechanics and Rock Engineering
+    year: 2026
+    volume: 59
+    issue: 11
+    start: 13519
+    end: 13544
+    doi: 10.1007/s00603-026-05416-z
