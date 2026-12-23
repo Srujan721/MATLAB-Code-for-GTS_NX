@@ -63,7 +63,7 @@ The workbook is saved and Excel is closed. Only workbooks with one sheet named "
 | Extensive | 2.5 ≤ DCR < 3.5 |
 | Collapse | DCR ≥ 3.5 |
 
-The number of elements in each damage state, and the element numbers of the collapsed elements, are printed in the Command Window and written to the output file.
+The number of elements in each damage state is printed in the Command Window and written to the output file. The element numbers of the collapsed elements are only printed; the output file gives the DCR of every element.
 
 ## Requirements
 
@@ -88,15 +88,17 @@ All files are placed in one folder, together with the script:
 | 11 and 12 | Wall lining and invert lining | |
 | 13 and 14 | Steel lining | |
 
+**Steel lining.** At present sheets 9 and 10 (`SH`, `SB`) are evaluated with the curves of the wall lining. The condition `5<i<9` in Step 2.4 is meant to select sheets 6 to 8, but in MATLAB it is true for every sheet after the fifth, so that the steel lining curves in columns 13 and 14 and in columns 7 and 8 are not used. The condition `i>5 && i<9` selects them correctly.
+
 The column ranges that `SegregateDataAndRenameSheets` copies to each sheet (for example `HX1:IC` and `JH1:JM` for tapered wall 1) are fixed in the script. They follow the element numbering of the GTS NX model for which the script was written, and must be changed in the VBA text of Section 1 for a model with another mesh.
 
 ## Running the script
 
 1. Copy `GTSNX_Lining_DCR.mlx` into the folder with the input files.
 2. In MATLAB, make this folder the current folder.
-3. Run the live script (Run, or F5). Section 1 segregates the workbooks; Section 2 computes the DCR and the damage states.
+3. Type `GTSNX_Lining_DCR` in the Command Window. Section 1 segregates the workbooks; Section 2 computes the DCR and the damage states.
 
-Section 1 uses the current folder and Section 2 the folder of the script, so the two have to be the same.
+Section 1 uses the current folder and Section 2 the folder of the script, so the two have to be the same. Section 2 finds its folder with `mfilename('fullpath')`. When a live script is started with the Run button of the Live Editor, this function can return a temporary folder, and Section 2 then finds no result files; started by its name in the Command Window, the script finds the right folder.
 
 ## Output
 
@@ -108,13 +110,17 @@ For each result workbook, `<name>_Output.xlsx` is written to the same folder, wi
 | `DCR_SF` | The same for the shear force (kN) |
 | `Final_results` | Number of elements in each damage state for each part of the lining: bending moment from row 1, shear force from row 22 |
 
+If the output file already exists, the new rows of `DCR_BM` and `DCR_SF` are added below the old ones. Delete or move the old output file before the script is run again.
+
 ## Limitations
 
 - The column ranges of the segregation and the order of the sheets are those of one GTS NX model; see [Input files](#input-files).
 - The row and column positions of the capacity curves are fixed in the script.
+- The steel lining (sheets 9 and 10) is evaluated with the capacity curves of the wall lining; see [Input files](#input-files).
+- Outside the range of axial force that a capacity curve covers, `interp1` returns NaN. The capacity and the DCR of such an element are blank in the output file, and the element is counted as Collapse.
 - The time step of the maximum is found by an exact comparison with the Abs Max row of the export, so that row has to repeat a value of its column.
 - `xlsread` and `xlsfinfo` are not recommended for new code by MathWorks; they still run in R2023b.
-- Excel is started once for every workbook. If an error occurs in Section 1, the Excel process of that file may remain open.
+- Excel is started once for every workbook. An error in Section 1 is not reported (`try` without `catch`): the script goes on with the next workbook, and the Excel process of the failed one may remain open.
 
 ## Use in publications
 
@@ -129,7 +135,7 @@ In both papers the damage states are defined by the ratio of bending moment dema
 
 Please cite the paper whose method you use, and the repository:
 
-> Chalavadi, S. (2025). *MATLAB Code for GTS NX: post-processing of tunnel lining forces for demand-to-capacity ratios and damage states*. https://github.com/Srujan721/MATLAB-Code-for-GTS_NX
+> Chalavadi, S. (2026). *MATLAB Code for GTS NX: post-processing of tunnel lining forces for demand-to-capacity ratios and damage states*. https://github.com/Srujan721/MATLAB-Code-for-GTS_NX
 
 The same data are in [CITATION.cff](CITATION.cff).
 
