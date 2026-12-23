@@ -1,0 +1,17 @@
+# MATLAB autosave and backup files
+*.asv
+*.m~
+*.mlx~
+*.autosave
+slprj/
+
+# Results and inputs of a run: GTS NX exports, capacity curves and outputs stay on the computer
+*.xlsx
+*.xls
+*.xlsm
+
+# Excel lock files and operating system files
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

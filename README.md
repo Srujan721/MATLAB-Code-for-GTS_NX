@@ -16,6 +16,7 @@ The MATLAB live script in this repository reads the Excel exports of the beam-el
 - [Use in publications](#use-in-publications)
 - [How to cite](#how-to-cite)
 - [Licence](#licence)
+- [Contributing](#contributing)
 - [Contact](#contact)
 
 ## Files
@@ -25,6 +26,7 @@ The MATLAB live script in this repository reads the Excel exports of the beam-el
 | `GTSNX_Lining_DCR.mlx` | The live script (MATLAB R2023b). This is the reference version |
 | `m_export/GTSNX_Lining_DCR.m` | The same code as a plain `.m` file, so that it can be read on GitHub |
 | `LICENSE` | MIT License |
+| `CITATION.cff`, `CONTRIBUTING.md` | How to cite the code, and how to contribute |
 
 ## Workflow
 
@@ -137,7 +139,13 @@ Argyroudis, S.A. and Pitilakis, K.D. (2012). Seismic fragility curves of shallow
 
 ## Licence
 
-[MIT License](LICENSE), © 2025 Sai Srujan Kumar Chalavadi.
+[MIT License](LICENSE), © 2025 Sai Srujan Kumar Chalavadi. Anyone may use, change, reproduce and publish the code, on the condition that the copyright notice and the licence text are kept in every copy and in every substantial part of it. The code comes without warranty.
+
+Work that uses the code or its results, such as a paper, a thesis or a report, should credit it by citing the repository and the paper whose method it follows; see [How to cite](#how-to-cite).
+
+## Contributing
+
+Questions and problems are welcome as [Issues](https://github.com/Srujan721/MATLAB-Code-for-GTS_NX/issues), and changes as pull requests from a fork; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Contact
 
