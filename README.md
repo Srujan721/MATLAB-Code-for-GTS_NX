@@ -88,7 +88,7 @@ All files are placed in one folder, together with the script:
 | 11 and 12 | Wall lining and invert lining | |
 | 13 and 14 | Steel lining | |
 
-**Steel lining.** At present sheets 9 and 10 (`SH`, `SB`) are evaluated with the curves of the wall lining. The condition `5<i<9` in Step 2.4 is meant to select sheets 6 to 8, but in MATLAB it is true for every sheet after the fifth, so that the steel lining curves in columns 13 and 14 and in columns 7 and 8 are not used. The condition `i>5 && i<9` selects them correctly.
+**Steel lining.** The script has no separate evaluation of the steel lining, because it was not needed for the papers. The condition `5<i<9` in Step 2.4 is true in MATLAB for every sheet after the fifth, so that sheets 9 and 10 (`SH`, `SB`) are also evaluated with the curves of the wall lining; their results are not to be used for a steel lining. Where a steel lining has to be evaluated, its curves go into columns 13 and 14 (bending moment) and columns 7 and 8 (shear force), and the condition is changed to `i>5 && i<9`.
 
 The column ranges that `SegregateDataAndRenameSheets` copies to each sheet (for example `HX1:IC` and `JH1:JM` for tapered wall 1) are fixed in the script. They follow the element numbering of the GTS NX model for which the script was written, and must be changed in the VBA text of Section 1 for a model with another mesh.
 
@@ -116,7 +116,7 @@ If the output file already exists, the new rows of `DCR_BM` and `DCR_SF` are add
 
 - The column ranges of the segregation and the order of the sheets are those of one GTS NX model; see [Input files](#input-files).
 - The row and column positions of the capacity curves are fixed in the script.
-- The steel lining (sheets 9 and 10) is evaluated with the capacity curves of the wall lining; see [Input files](#input-files).
+- The steel lining (sheets 9 and 10) is not evaluated separately; see [Input files](#input-files).
 - Outside the range of axial force that a capacity curve covers, `interp1` returns NaN. The capacity and the DCR of such an element are blank in the output file, and the element is counted as Collapse.
 - The time step of the maximum is found by an exact comparison with the Abs Max row of the export, so that row has to repeat a value of its column.
 - `xlsread` and `xlsfinfo` are not recommended for new code by MathWorks; they still run in R2023b.
